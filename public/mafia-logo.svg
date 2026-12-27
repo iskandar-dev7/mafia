@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">MAFIA</title>
+  <rect x="2" y="2" width="60" height="60" rx="4" fill="#171918" stroke="#c89467" stroke-width="2"/>
+  <path d="M14 47V17h7l11 15 11-15h7v30h-8V30L32 43 22 30v17z" fill="#c89467"/>
+  <path d="M32 7l2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z" fill="#edeae2"/>
+  <path d="M29 47h6l-2 5h-2z" fill="#edeae2" opacity=".7"/>
+</svg>

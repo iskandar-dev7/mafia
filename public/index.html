@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111313">
+    <title>MAFIA — Tun shahri</title>
+    <link rel="icon" type="image/svg+xml" href="mafia-logo.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body id="top">
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Mafia bosh sahifa"><img class="brand-mark" src="mafia-logo.svg" alt="" width="32" height="32"><span>MAFIA<span class="brand-dot">.</span></span></a>
+      <div class="top-status"><span class="status-light"></span><span id="connection-status">ONLAYN O‘YIN · 4–10 DO‘ST</span></div>
+      <a class="rules-link" href="#roles">O‘yin rollari <span>↘</span></a>
+    </header>
+
+    <main>
+      <section id="home-screen" class="home-layout">
+        <div class="hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SHAHAR USTIGA TUN CHO‘KDI</div>
+          <h1>Kimga<br>ishonasan<span class="accent">?</span></h1>
+          <p class="hero-copy">Xona yarating, kodni do‘stlaringizga yuboring va har kim o‘z qurilmasidan qo‘shilsin.<br>Yoki bitta qurilmada navbat bilan o‘ynang.</p>
+
+          <div class="game-panel">
+            <div class="online-panel">
+              <div class="online-panel-heading"><span>DO‘STLAR BILAN ONLAYN</span><small>4–10 O‘YINCHI</small></div>
+              <label for="online-player-name">ISMI</label>
+              <input id="online-player-name" maxlength="20" placeholder="Ismingiz..." autocomplete="nickname">
+              <button id="create-room" class="button button-primary room-actions" type="button">Xona yaratish <span class="button-arrow">↗</span></button>
+              <div class="join-row">
+                <input id="join-room-code" maxlength="6" placeholder="XONA KODI" aria-label="Xona kodi" autocomplete="off">
+                <button id="join-room" class="button button-secondary" type="button">Qo‘shilish <span>→</span></button>
+              </div>
+              <p id="online-error" class="error-message" aria-live="polite"></p>
+            </div>
+            <div class="offline-divider"><span>YOKI BIR QURILMADA O‘YNANG</span></div>
+            <label for="player-name">O‘YINCHI ISMI</label>
+            <form id="player-form" class="player-form">
+              <input id="player-name" maxlength="20" placeholder="Ism kiriting..." autocomplete="off">
+              <button id="add-player" class="button button-primary" type="submit">O‘yinchi qo‘shish <span>+</span></button>
+            </form>
+            <div class="setup-actions">
+              <button id="add-bot" class="button button-secondary" type="button">Bot qo‘shish <span>♟</span></button>
+              <button id="start-game" class="button button-primary" type="button" disabled>O‘yinni boshlash <span>↗</span></button>
+            </div>
+            <div class="setup-count"><span id="setup-count">0 / 10 o‘yinchi</span><span id="setup-hint">Kamida 4 kishi kerak</span></div>
+            <div id="setup-players" class="setup-players" aria-live="polite"></div>
+            <p id="home-error" class="error-message" aria-live="polite"></p>
+          </div>
+          <div class="player-limit"><span>♟</span> 4–10 o‘yinchi <i></i> Bir qurilmada navbat bilan <i></i> Bepul</div>
+        </div>
+        <aside class="hero-art" aria-label="Harakatlanayotgan Mafia kartalari tasviri">
+          <div class="art-glow"></div>
+          <div class="art-sun"></div>
+          <div class="silhouette silhouette-one"></div>
+          <div class="silhouette silhouette-two"></div>
+          <div class="card-stack">
+            <div class="playing-card card-back"><span>♠</span><b>?</b><small>HECH KIMGA ISHONMA</small></div>
+            <div class="playing-card card-front"><span class="card-corner">♟<br><b>M</b></span><div class="card-emblem">♟</div><strong>MAFIA</strong><small>SHAHAR UXLAYDI</small><span class="card-corner bottom">♟<br><b>M</b></span></div>
+          </div>
+          <div class="art-caption"><span>01 / 10</span><span>HAR KIMNING O‘Z SIRI BOR</span></div>
+        </aside>
+      </section>
+
+      <section id="online-screen" class="game-layout hidden">
+        <div class="game-main">
+          <div class="game-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span><span id="online-phase">KUTISH XONASI</span></div><h2 id="online-title">Tun shahri</h2></div>
+            <div class="room-code-card"><span>XONA KODI · ULASHING</span><button id="online-room-code" type="button" aria-label="Xona kodini nusxalash"></button></div>
+          </div>
+          <div class="game-banner"><span class="banner-icon">✦</span><span id="online-banner"></span></div>
+          <div class="players-heading"><h3>O‘YINCHILAR</h3><span id="online-alive-count"></span></div>
+          <div id="online-players" class="players-list"></div>
+          <div id="online-action" class="action-area"></div>
+          <button id="online-leave" class="leave-button" type="button">← Xonadan chiqish</button>
+        </div>
+        <aside class="game-sidebar">
+          <div class="chat-panel">
+            <div class="sidebar-title"><div><span class="live-dot"></span> SHAHAR E’LONLARI</div><span>LIVE</span></div>
+            <div id="online-chat-messages" class="chat-messages" aria-live="polite"></div>
+            <form id="online-chat-form" class="chat-form"><input id="online-chat-input" maxlength="180" placeholder="Guruhga xabar yozing..." autocomplete="off"><button aria-label="Xabar yuborish">↑</button></form>
+          </div>
+          <div class="mini-rules"><span class="mini-rules-icon">☾</span><p><strong>Har kim o‘z qurilmasida</strong><br>Rollar va tungi harakatlar faqat egasiga ko‘rsatiladi.</p></div>
+        </aside>
+      </section>
+
+      <section id="game-screen" class="game-layout hidden">
+        <div class="game-main">
+          <div class="game-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span><span id="phase-label">TAYYOR</span></div><h2 id="room-title">Tun shahri</h2></div>
+            <div class="room-code-card"><span>O‘YINCHI</span><strong id="player-count">0 / 10</strong></div>
+          </div>
+          <div id="game-banner" class="game-banner"><span class="banner-icon">✦</span><span id="banner-text"></span></div>
+          <div id="private-role" class="private-role hidden"></div>
+          <div class="players-heading"><h3>O‘YINCHILAR</h3><span id="alive-count"></span></div>
+          <div id="players-list" class="players-list"></div>
+          <div id="action-area" class="action-area"></div>
+          <button id="leave-room" class="leave-button" type="button">← O‘yindan chiqish</button>
+        </div>
+        <aside class="game-sidebar">
+          <div class="chat-panel">
+            <div class="sidebar-title"><div><span class="live-dot"></span> SHAHAR E’LONLARI</div><span>LOCAL</span></div>
+            <div id="chat-messages" class="chat-messages"><p class="chat-system">O‘yin boshlanishi kutilmoqda.</p></div>
+            <form id="chat-form" class="chat-form"><input id="chat-input" maxlength="180" placeholder="Guruhga xabar qoldiring..." autocomplete="off"><button aria-label="Xabar qo‘shish">↑</button></form>
+          </div>
+          <div class="mini-rules"><span class="mini-rules-icon">☾</span><p><strong>Bir qurilma, maxfiy navbat</strong><br>Har bir o‘yinchi kartasini alohida ko‘radi. Tunda rollar harakat qiladi, kunduz hamma ovoz beradi.</p></div>
+        </aside>
+      </section>
+
+      <section id="roles" class="roles-section">
+        <div class="roles-intro"><div class="eyebrow"><span class="eyebrow-line"></span> KARTALAR TO‘PLAMI</div><h2>Har bir rolning<br>o‘z <span class="accent">siri bor.</span></h2><p>O‘yinchilar soniga qarab 10 xil roldan mos kartalar tanlanadi.</p></div>
+        <div class="role-grid">
+          <article class="role-card"><span class="role-icon">♟</span><span class="role-team mafia-team">MAFIYA</span><h3>Mafiya</h3><p>Tunda nishon tanlaydi, kunduzi esa o‘zini oddiy fuqaro kabi tutadi.</p></article>
+          <article class="role-card"><span class="role-icon">♛</span><span class="role-team mafia-team">MAFIYA</span><h3>Don</h3><p>Mafiya boshlig‘i. Katta guruhda ikkinchi mafiyachi bo‘ladi.</p></article>
+          <article class="role-card"><span class="role-icon">⌕</span><span class="role-team town-team">SHAHAR</span><h3>Detektiv</h3><p>Har kecha bir kishining haqiqiy rolini tekshiradi.</p></article>
+          <article class="role-card"><span class="role-icon">✚</span><span class="role-team town-team">SHAHAR</span><h3>Shifokor</h3><p>Tunda tanlagan o‘yinchisini hujumdan qutqaradi.</p></article>
+          <article class="role-card"><span class="role-icon">⬡</span><span class="role-team town-team">SHAHAR</span><h3>Qo‘riqchi</h3><p>Bir kishini tun hujumidan himoya qiladi.</p></article>
+          <article class="role-card"><span class="role-icon">★</span><span class="role-team town-team">SHAHAR</span><h3>Sherif</h3><p>Tekshiruv orqali nishon mafiyaga aloqadorligini biladi.</p></article>
+          <article class="role-card"><span class="role-icon">◎</span><span class="role-team town-team">SHAHAR</span><h3>Snayper</h3><p>Butun o‘yin davomida faqat bir marta nishonga oladi.</p></article>
+          <article class="role-card"><span class="role-icon">☻</span><span class="role-team solo-team">YAKKA</span><h3>Masxaraboz</h3><p>Kunduz ovozida chiqarib yuborilsa, o‘zi g‘alaba qiladi.</p></article>
+          <article class="role-card"><span class="role-icon">✉</span><span class="role-team town-team">SHAHAR</span><h3>Xabarchi</h3><p>Tunda tanlagan kishisi maxfiy vazifa bajarganini aniqlaydi.</p></article>
+          <article class="role-card"><span class="role-icon">♙</span><span class="role-team town-team">SHAHAR</span><h3>Tinch aholi</h3><p>Maxsus kuchi yo‘q, lekin ovozi shaharning taqdirini hal qiladi.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><span>MAFIA<span class="accent">.</span> — TUN SHAHRI</span><span>DO‘STLAR BILAN · HAR KIM O‘Z QURILMASIDA</span></footer>
+
+    <div id="role-reveal" class="role-reveal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reveal-title">
+      <div class="role-reveal-dialog">
+        <p class="eyebrow"><span class="eyebrow-line"></span> FAQAT SIZ UCHUN</p>
+        <h2 id="reveal-title">Maxfiy karta</h2>
+        <p id="reveal-recipient" class="reveal-recipient"></p>
+        <div class="reveal-card">
+          <div class="reveal-card-back"><span>♟</span><strong>MAFIA</strong><small>KARTANI OCHISH UCHUN BOSING</small></div>
+          <div id="reveal-card-front" class="reveal-card-front hidden">
+            <span id="reveal-icon" class="reveal-icon"></span>
+            <span id="reveal-team" class="role-team"></span>
+            <strong id="reveal-name"></strong>
+            <p id="reveal-description"></p>
+            <p id="reveal-allies" class="reveal-allies hidden"></p>
+          </div>
+        </div>
+        <button id="reveal-card-button" class="button button-primary reveal-button" type="button">Kartani ochish <span>↗</span></button>
+      </div>
+    </div>
+    <div id="online-role-reveal" class="role-reveal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="online-reveal-title">
+      <div class="role-reveal-dialog">
+        <p class="eyebrow"><span class="eyebrow-line"></span> FAQAT SIZ UCHUN</p>
+        <h2 id="online-reveal-title">Sizning maxfiy kartangiz</h2>
+        <div class="reveal-card">
+          <div id="online-reveal-back" class="reveal-card-back"><span>♟</span><strong>MAFIA</strong><small>KARTANI OCHISH UCHUN BOSING</small></div>
+          <div id="online-reveal-front" class="reveal-card-front hidden">
+            <span id="online-reveal-icon" class="reveal-icon"></span>
+            <span id="online-reveal-team" class="role-team"></span>
+            <strong id="online-reveal-name"></strong>
+            <p id="online-reveal-description"></p>
+            <p id="online-reveal-allies" class="reveal-allies hidden"></p>
+          </div>
+        </div>
+        <button id="online-reveal-button" class="button button-primary reveal-button" type="button">Kartani ochish <span>↗</span></button>
+      </div>
+    </div>
+    <script src="socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+    <script src="online.js"></script>
+  </body>
+</html>

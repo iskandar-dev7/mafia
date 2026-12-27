@@ -1,0 +1,15 @@
+{
+  "name": "mafia-tun-shahri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time Mafia game with Socket.IO rooms",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}
